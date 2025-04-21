@@ -11,8 +11,10 @@ export const router = createBrowserRouter([
             {
                 path: '/',
                 element: <Home />,
+                hydrateFallbackElement: <p>Loading, Please wait.....</p>,
+                loader: () => fetch('/doctors.json')
             },
-           
+
             {
                 path: '/booking',
                 element: <p>This is a booking page</p>

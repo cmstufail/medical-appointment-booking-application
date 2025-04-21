@@ -1,13 +1,17 @@
 import React from 'react';
 import Hero from '../components/Hero';
+import { useLoaderData } from 'react-router';
+import DoctorsContainer from '../components/DoctorsContainer';
+
 
 const Home = () => {
+    // data
+    const data = useLoaderData()
+    console.log(data)
     return (
         <>
         <Hero/>
-        
-        <h1>Doctors Container</h1>
-            
+        <DoctorsContainer doctors={data} />
         </>
     );
 };
