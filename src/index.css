@@ -1,0 +1,7 @@
+.active hr{
+    @apply block;
+}
+
+.active{
+    color: blue;
+}

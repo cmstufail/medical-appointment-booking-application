@@ -4,32 +4,31 @@ import { NavLink } from 'react-router';
 
 const Navbar = () => {
     return (
-        <div style={{display: 'flex', justifyContent: 'between',}}>
-            {/* <img src="../assets/logo.png" alt="" /> */}
-            <div style={{display: 'flex', gap: '4px'}}>
-            <img className='w-' src={logo} alt="logo" />
-            <h3>DockTalk</h3>
+        <div className='flex items-center justify-between text-sm py-4 mb-5'>
+            <div className='flex items-center gap-2 cursor-pointer'>
+                <img className='w-10' src={logo} alt="logo" />
+                <h3 className='text-3xl font-medium'>DockTalk</h3>
             </div>
-            <ul>
-                <NavLink>
-                    <li>Home</li>
-                    <hr />
+            <ul className='hidde md:flex  gap-5 font-medium'>
+                <NavLink to='/'>
+                    <li className='py-1'>Home</li>
+                    <hr className='border-none outline-noe h-0.5 bg-gray-400 m-auto hidden' />
                 </NavLink>
-                <NavLink>
-                    <li>Booking</li>
-                    <hr />
+                <NavLink to='/booking'>
+                    <li className='py-1'>Booking</li>
+                    <hr className='border-none outline-noe h-0.5 bg-gray-400 m-auto hidden' />
                 </NavLink>
-                <NavLink>
-                    <li>Blogs</li>
-                    <hr />
+                <NavLink to='/blogs'>
+                    <li className='py-1'>Blogs</li>
+                    <hr className='border-none outline-noe h-0.5 bg-gray-400 m-auto hidden' />
                 </NavLink>
-                <NavLink>
-                    <li>Contact</li>
-                    <hr />
+                <NavLink to='contact'>
+                    <li className='py-1'>Contact</li>
+                    <hr className='border-none outline-noe h-0.5 bg-gray-400 m-auto hidden' />
                 </NavLink>
             </ul>
-            <div>
-                <button>Emergency</button>
+            <div className='flex items-center gap-4'>
+                <button className='bg-primary text-white px-8 py-3 rounded-full hidden md:block cursor-pointer font-medium'>Emergency</button>
             </div>
         </div>
     );

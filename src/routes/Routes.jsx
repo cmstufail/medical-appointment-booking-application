@@ -12,11 +12,7 @@ export const router = createBrowserRouter([
                 path: '/',
                 element: <Home />,
             },
-            {
-                path: '/favorites',
-                element: <p>Favorites item</p>,
-            },
-
+           
             {
                 path: '/booking',
                 element: <p>This is a booking page</p>
@@ -25,6 +21,10 @@ export const router = createBrowserRouter([
             {
                 path: '/blogs',
                 element: <p>This is a blogs page</p>
+            },
+            {
+                path: '/contact',
+                element: <p>This is Contact Page</p>,
             },
         ]
     },
