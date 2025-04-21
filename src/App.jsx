@@ -1,4 +1,5 @@
 
+import { Outlet } from 'react-router'
 import './App.css'
 
 function App() {
@@ -6,8 +7,15 @@ function App() {
   return (
     <>
       <h1 class="text-3xl font-bold underline">
-        Hello world!
+        Navbar
       </h1>
+      {/* placeholder component */}
+      <Outlet />
+      <h1 class="text-3xl font-bold underline">
+        Footer
+      </h1>
+
+      
     </>
   )
 }
