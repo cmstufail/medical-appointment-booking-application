@@ -4,7 +4,7 @@ import { NavLink } from 'react-router';
 
 const Navbar = () => {
     return (
-        <div className='flex items-center justify-between text-sm py-4 mb-5'>
+        <div className='flex items-center justify-between text-sm py-4 mb-5 mx-auto px-8 md:px-12 lg:px-16 xl:px-24'>
             <div className='flex items-center gap-2 cursor-pointer'>
                 <img className='w-10' src={logo} alt="logo" />
                 <h3 className='text-3xl font-medium'>DockTalk</h3>

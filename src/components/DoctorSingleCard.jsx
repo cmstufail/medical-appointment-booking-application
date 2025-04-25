@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const DoctorSingleCard = ({ doctor }) => {
 
-    const { name, image, education, regNo } = doctor || {}
+    const { name, image, education, regNo, id } = doctor || {}
     return (
         // <div>
         //     <div className="card bg-base-100 w-96 shadow-sm">
@@ -47,31 +48,36 @@ const DoctorSingleCard = ({ doctor }) => {
         //     </div>
         // </div>
 
-        <div className="car bg-base-300 rounded-lg shadow-sm mx-auto border">
-            <div className=' rounded-lg p-8 h-[355px]'>
-            <figure className='overflow-hidden'>
-                <img
-                    src={image}
-                    alt='card image'
-                    className="max-w-full object-cover rounded-lg bg-blue-600"
-                />
-            </figure>
+        <div className="card bg-base-300 rounded-lg shadow-sm mx-auto border md:w-[400px] lg:w-[430px]">
+            <div className='w-70 mx-auto p-4'>
+                <>
+                    <img
+                        src={image}
+                        alt='card image'
+                        className="w-full rounded-lg bg-red-600"
+                    />
+                </>
             </div>
 
-            <div className="flex gap-4 justify-start">
+            <div className="card-body grid grid-cols-2 -mt-5">
                 <button className="btn btn-active h-8 rounded-full text-[#09982F] text-xs">Available</button>
                 <button className="btn btn-active h-8 rounded-full text-[#176AE5]">5+ Years Experience</button>
             </div>
 
-            <div className="flex flex-col text-left p-6">
-                <h2 className="text-lg font-bold">{name}</h2>
+            <div className=" text-left p-6">
+                <h2 className="card-title">{name}</h2>
                 <p className='opacity-70 text-sm'>{education}</p>
                 <div className='flex items-center opacity-70 mt-2 mb-1'>
                     <span className='text-xl font-semibold'>&reg;</span>
                     <span className='ml-1'>Reg No: {regNo}</span>
                 </div>
-                <div className="card-actions justify-end mt-4">
-                    <button className="btn btn-outline rounded-full text-[#176AE5] w-full">View Details</button>
+                <div className="card-actions justify-center">
+                    <Link to={`/doctor-details/${id}`}>
+                        <button className="rounded-full w-64 px-3.5 py-2 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium border-indigo-600 text-indigo-600">
+                            <span className="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-indigo-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
+                            <span className="relative text-indigo-600 transition duration-300 group-hover:text-white ease">View Details</span>
+                        </button>
+                    </Link>
                 </div>
             </div>
         </div>

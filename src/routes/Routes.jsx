@@ -1,28 +1,37 @@
 import { createBrowserRouter } from "react-router";
 import Home from "../pages/Home";
 import MainLayout from "../layouts/MainLayout";
+import BookingPage from "../pages/BookingPage";
+import DoctorDetailsPage from "../pages/DoctorDetailsPage";
+import Blogs from "../pages/Blogs";
 
 export const router = createBrowserRouter([
     {
         path: '/',
         Component: MainLayout,
-        errorElement: <p>Error</p> ,
+        errorElement: <p>Error</p>,
         children: [
             {
                 path: '/',
                 element: <Home />,
                 hydrateFallbackElement: <p>Loading, Please wait.....</p>,
-                loader: () => fetch('/doctors.json')
+                loader: () => fetch('../doctors.json')
+            },
+
+            {
+                path: 'doctor-details/:id',
+                element: <DoctorDetailsPage />,
+                loader: () => fetch('../doctors.json')
             },
 
             {
                 path: '/booking',
-                element: <p>This is a booking page</p>
+                element: <BookingPage />
             },
 
             {
                 path: '/blogs',
-                element: <p>This is a blogs page</p>
+                element: <Blogs />
             },
             {
                 path: '/contact',
