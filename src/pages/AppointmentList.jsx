@@ -11,11 +11,7 @@ const AppointmentList = () => {
         SetDisplayDoctors(savedDoctors)
     }, [])
 
-
-
-
     return (
-
 
         <div className='py-12'>
             <div>
