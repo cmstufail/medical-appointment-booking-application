@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
 // import { toast } from 'react-toastify';
-import { addToStordDB } from '../utilities/addToDB';
+// import { addToStordDB } from '../utilities/addToDB';
+import { addDetail } from '../utilities';
 
 const DoctorDetailsPage = () => {
     const data = useLoaderData()
@@ -22,21 +23,9 @@ const DoctorDetailsPage = () => {
     // }
 
     // new
-    const handleBookAppointmentClick = id => {
-        // store with id
-        // where to store
-        // array or collection
-        // if doctor already exist the show a alert
-        // if doctor not exist then push in the collection or array
-        // if (singleDoctor) {
-        //     saveDoctorDetailsToLocalStorage(singleDoctor)
-        //     toast.success(`Booking initiated for ${singleDoctor.name}!`)
-        //     navigate('/booking', { state: { doctor: singleDoctor } })
-        // }
-        // else {
-        //     toast.error('Could not initiate booking')
-        // }
-        addToStordDB(id)
+
+    const handleDetails = () => {
+        addDetail(singleDoctor)
     }
 
 
@@ -89,7 +78,8 @@ const DoctorDetailsPage = () => {
                     <span className='w-5 h-5  rounded-full border flex items-center justify-center'>!</span>
                     <span className='py-3'> Due to high patient volume, we are currently accepting appointments for today only. We appreciate your understanding and cooperation.</span>
                 </p>
-                <button onClick={() => handleBookAppointmentClick(id)} className='btn btn-primary flex rounded-full w-11/12 mx-auto mt-5 py-6 text-lg'>Book Appointment Now</button>
+                {/* <button onClick={() => handleBookAppointmentClick(id)} className='btn btn-primary flex rounded-full w-11/12 mx-auto mt-5 py-6 text-lg'>Book Appointment Now</button> */}
+                <button onClick={handleDetails} className='btn btn-primary flex rounded-full w-11/12 mx-auto mt-5 py-6 text-lg'>Book Appointment Now</button>
 
             </div>
 
