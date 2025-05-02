@@ -1,69 +1,81 @@
 import React, { useEffect, useState } from 'react';
 import { getDetails, removeDetails } from '../utilities';
-
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate } from 'react-router';
+import BookingChart from './BookingChart';
+import HeadingPara from '../components/HeadingPara';
 
 const Booking = () => {
-    const [bookedDoctors, setBookedDoctors] = useState([])
-    const [hasBooked, setHasBooked] = useState(false)
+    const [bookedDoctors, setBookedDoctors] = useState([]);
+    const navigate = useNavigate();
 
     useEffect(() => {
-        const storedDoctors = getDetails()
+        const storedDoctors = getDetails();
         if (storedDoctors && storedDoctors.length > 0) {
-            setBookedDoctors(storedDoctors)
-            setHasBooked(true)
+            setBookedDoctors(storedDoctors);
         }
-    }, [])
+    }, []);
 
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
+    const handleCancelBooking = (id) => {
+        removeDetails(id);
+        setBookedDoctors(prev => prev.filter(doctor => doctor.id !== id));
+        toast.error("Appointment Canceled");
+    };
 
-
-    const handleCancelBooking = (index) => {
-        const updatedBookings = bookedDoctors.filter((_, i) => i !== index)
-        setBookedDoctors(updatedBookings)
-        removeDetails(index)
-    }
-
-    if (!hasBooked) {
-        return (
-            <div className='flex flex-col items-center mt-12'>
-                <h2 className='text-4xl font-semibold my-5'>Yor Have not Booked any appointment yet</h2>
-                <p className='text-gray-500 mb-2'>Our platform connects with you verified, Experienced, doctors across various specialitites - all at your convenience</p>
-                <button className='btn btn-primary'
-                    onClick={() => {
-                        const stored = getDetails()
-                        if (stored && stored.length > 0) {
-                            setBookedDoctors(stored)
-                            setHasBooked(true)
-                        }
-                    }}
-                >
-                    Book an Appointment
-
-                </button>
-
-            </div>
-        )
-    }
+    const hasBooked = bookedDoctors.length > 0;
 
     return (
-        <div className=' flex flex-col justify-center mt-12'>
-            <h2 className='text-4xl font-semibold my-5'>Your Appointments</h2>
-            {bookedDoctors.map((doctor, index) => (
-                <div key={index} className='border p-4 rounded-md shadow-md my-3'>
-                    <div className='flex justify-between'>
-                        <h3>Doctor Name: {doctor.name || 'N/A'}</h3>
-                        <p>Specialty: {doctor.specialty || 'N/A'}</p>
-                        {/* Add more details as needed */}
-                    </div>
-                    <button
-                        className='btn btn-error btn-sm w-full'
-                        onClick={() => handleCancelBooking(index)}
-                    >
-                        Cancel Appointment
-                    </button>
-                </div>
-            ))}
-        </div>
+        <>
+            <BookingChart bookedDoctors={bookedDoctors} />
+            <div className='flex flex-col items-center pt-16'>
+                <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
+                {hasBooked ? (
+                    <>
+                        <HeadingPara
+                            heading="My Today Appointments"
+                            paragraph="Our platform connects you with verified, experienced doctors across various specialties – all at your convenience."
+                        />
+                        <div className='w-full'>
+                            {bookedDoctors.map((doctor) => (
+                                <div key={doctor.id} className='bg-white p-4 rounded-md shadow-md my-3 mx-auto'>
+                                    <div className='flex justify-between items-center'>
+                                        <div className='w-full'>
+                                            <h3 className='font-semibold text-lg mt-4'>Doctor Name: {doctor.name || 'N/A'}</h3>
+                                            <div className='flex justify-between mb-8'>
+                                                <p className='text-sm text-gray-600'>{doctor.education} - {doctor.specialities}</p>
+                                                <p className='text-sm text-gray-600'>Appointment Fee{doctor.fee} Taka + vat</p>
+                                            </div>
+                                            <button
+                                                className='btn btn-outline btn-secondary w-full rounded-full my-2'
+                                                onClick={() => handleCancelBooking(doctor.id, doctor.name)}
+                                            >
+                                                Cancel Appointment
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <HeadingPara
+                            heading="You have not booked any appointment yet"
+                            paragraph="Our platform connects you with verified, experienced doctors across various specialties – all at your convenience."
+                        />
+                        <button className='btn btn-primary' onClick={() => navigate('/')}>
+                            Book an Appointment
+                        </button>
+                    </>
+                )}
+            </div>
+        </>
     );
 };
 

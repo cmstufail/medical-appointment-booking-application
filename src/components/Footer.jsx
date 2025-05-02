@@ -6,7 +6,7 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter } from "react-icons/f
 const Footer = () => {
     return (
         <footer>
-            <div className='px-8 md:px-12 lg:px-16 xl:px-24 py-6 bg-base-100'>
+            <div className='px-8 md:px-12 lg:px-16 xl:px-24 py-20 bg-base-100'>
                 <div className='flex flex-col gap-6 items-center justify-between'>
                     <div className='flex items-center gap-2 cursor-pointer'>
                         <img className='w-9' src={logo} alt="logo" />
@@ -30,6 +30,7 @@ const Footer = () => {
                             <hr className='border-none outline-noe h-0.5 bg-gray-400 m-auto hidden' />
                         </NavLink>
                     </ul>
+                    <p className='border border-dashed border-gray-300 w-96'></p>
                     <div className='flex items-center gap-4'>
                         <nav>
                             <div className="grid grid-flow-col gap-4">

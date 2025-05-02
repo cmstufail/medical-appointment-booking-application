@@ -1,33 +1,23 @@
 import React from 'react';
+import { useLoaderData } from 'react-router';
+import HeadingPara from '../components/HeadingPara';
 
 const Blogs = () => {
+    const blog = useLoaderData()
     return (
-        <div>      {/* className={styles.blogs} */}
-            <h2>Blog</h2>
-            <article>
-                <h3>useState কি এবং React এ এটি কিভাবে কাজ করে?</h3>
-                <p>useState হল একটি React Hook যা আপানাকে কার্যকরী কম্পোনেন্টে স্টেট ভেরিয়েবল যোগ করতে দেয়। এটি একটি অ্যারে প্রদান করে যার দুটি উপাদান রয়েছে: স্টেটের বর্তমান মান এবং একটি ফাংশন যা আপনাকে সেই মান আপডেট করতে দেয়। যখন আপনি স্টেট আপডেট করার ফাংশন কল করেন, React কম্পোনেন্টটি পূণরায় রেন্ডার করে... </p>
-            </article>
-
-            <article>
-                <h3>React এ useEffect এর উদ্দেশ্য কি? </h3>
-                <p>useEffect Hook আপনাকে কার্যকরী কম্পোনেন্টে সাইড ইফেক্ট পরিচালনা করতে দেয়। ডেটা ফেচিং, DOM ম্যানিপুলেশন, বা সাবক্রিপশন তৈরি এবং পরিষ্কার করার মতো কাজগুলি সাইড ইফেক্টের উদাহরণ...</p>
-            </article>
-
-            <article>
-                <h3>React এ কাস্টম হুক কি এবং কখন আপনার এটি ব্যবহার করা উচিত?</h3>
-                <p>কাস্টম হুক হলো একটি React ফাংশন যা অন্য হুককে কল করে। যখন কম্পোনেন্ট লজিক পূণরায় ব্যবহারযোগ্য করার প্রয়োজন হয় তখন কাস্টম হুক ব্যবহার করা হয়...</p>
-            </article>
-
-            <article>
-                <h3>নিয়ন্ত্রিত এবং অনিয়ন্ত্রিত উপাদানের মধ্যে পার্থক্য কি? কোনটি ভালো?</h3>
-                <p>নিয়ন্ত্রিত উপাদানগুলিতে, ফর্ম ডেটা React দ্বারা পরিচালিত হয়, অন্যদিকে অনিয়ন্ত্রিত উপাদানগুলিতে, DOM নিজেই ডেটা পরিচালনা করে। সাধারণত, নিয়ন্ত্রিত উপাদানগুলি ব্যবহার করা ভালো...</p>
-            </article>
-
-            <article>
-                <h3>useFormStatus() সম্পর্কে কিছু বলেন (অনুসন্ধান করুন এবং ব্যাখ্যা করুন)</h3>
-                <p>useFormStatus() হলো React 18-এর একটি হুক যা ফর্ম জমা দেওয়ার অবস্থা সম্পর্কে তথ্য প্রদান করে। এটি ফর্ম জমা দেওয়ার প্রক্রিয়া চালাকালীণ ব্যবহারকারীর উন্নত করতে সাহায্য করে...</p>
-            </article>
+        <div className='my-16'>
+            <HeadingPara
+                heading="Blogs"
+                paragraph="Let's explore some basic concept that will make you a good developer"
+            />
+            {blog.map(({ id, question, answer }) => (
+                <article key={id} className='bg-base-100 my-4 py-10 px-6 rounded-md'>
+                    <h3 className='font-bold text-lg pb-5'>{question}</h3>
+                    <p className='border border-dashed text-gray-300' />
+                    <p className='text-gray-700 py-3'><span className='font-bold'>Answer:</span> <br /> {answer}</p>
+                    <p className='border border-dashed text-gray-300' />
+                </article>
+            ))}
         </div>
     );
 };

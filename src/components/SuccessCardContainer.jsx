@@ -5,6 +5,7 @@ import ReviewsImg from '../assets/success-review.png'
 import PatientsImg from '../assets/success-patients.png'
 import StuffsImg from '../assets/success-staffs.png'
 import SuccessCard from './SuccessCard';
+import HeadingPara from './HeadingPara';
 
 
 const successData = [
@@ -16,17 +17,22 @@ const successData = [
 
 const SuccessCardContainer = () => {
     return (
-        <>
-            <div className='py-24'>
-                <h2 className='text-center text-3xl font-bold'>We Provide Best Medical Services</h2>
-                <p className='py-2 mb-6 max-w-3xl mx-auto text-sm text-center text-gray-500'>Our platform connects you with verified, experienced doctors across various specialties — all at your convenience</p>
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 max-w-7xl mx-auto'>
+
+        <div className='py-24 w-11/12 max-w-7xl mx-auto'>
+            <HeadingPara
+                heading="We Provide Best Medical Services"
+                paragraph="Our platform connects you with verified, experienced doctors across various specialties — all at your convenience"
+            />
+            <div className='bg-base-300 rounded-xl'>
+                <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-items-center -mt-7'>
                     {successData.map((item, index) => (
-                        <SuccessCard key={index} icon={item.icon} number={item.number} title={item.title} />
+                        <SuccessCard key={index} icon={item.icon} number={item.number} title={item.title}
+                        />
                     ))}
                 </div>
             </div>
-        </>
+        </div>
+
     );
 };
 
