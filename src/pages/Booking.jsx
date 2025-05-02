@@ -45,7 +45,7 @@ const Booking = () => {
                                 <div key={doctor.id} className='bg-white p-4 rounded-md shadow-md my-3 mx-auto'>
                                     <div className='flex justify-between items-center'>
                                         <div className='w-full'>
-                                            <h3 className='font-semibold text-lg mt-4'>Doctor Name: {doctor.name || 'N/A'}</h3>
+                                            <h3 className='font-semibold text-lg mt-4'>{doctor.name || 'N/A'}</h3>
                                             <div className='flex justify-between mb-8'>
                                                 <p className='text-sm text-gray-600'>{doctor.education} - {doctor.specialities}</p>
                                                 <p className='text-sm text-gray-600'>Appointment Fee{doctor.fee} Taka + vat</p>

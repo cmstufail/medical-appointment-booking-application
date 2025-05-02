@@ -24,11 +24,9 @@ const Hero = ({ handleSearch }) => {
                             onChange={e => setSearchText(e.target.value)}
                             type="text" placeholder='Search any doctor...' className='bg-white border border-gray-300 rounded-full shadow-md w-2/3 h-13 px-4 py-6 mb-3 focus:outline-none focus:shadow-outline md:mr-2 md:mb-0' />
                         <Button type='submit' label='Search Now' />
-
                     </form>
-
                     {/* hero image */}
-                    <div className='md:flex flex-cols-1 md:felx-cols-2 pt-5 gap-6 md:w-9/12 mx-auto items-center justify-center'>
+                    <div className='flex flex-col md:flex-row pt-5 gap-6 md:w-9/12 mx-auto items-center justify-center'>
                         <img src={bannerImg} alt="Banner Image" className='w-full mx-auto md:max-w-md' />
                         <img src={bannerImg} alt="Fliped Banner Image" className='w-full mx-auto md:max-w-md transform scale-x-[-1]' />
                     </div>
